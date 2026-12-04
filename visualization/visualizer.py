@@ -39,14 +39,14 @@ simdata = data_parser(DATA_PATH)
 print("Data parsed")
 
 def print_progress_helper(frame,total,save_type):
-    aux = round(total/20)
+    aux = max(1, round(total/20))
     if frame%aux == 0:
         print("Progress saving {} file: {} of {} frames ({}%)".format(save_type,frame,total,math.floor((frame/total) * 100)))
 
 if simdata.sim_type == "3D":
     x,y,z = np.indices(map(lambda x:x+1,simdata.sim_size))
     MAX_DIST = math.dist((0,0,0),(simdata.sim_size[0]/2,simdata.sim_size[1]/2,simdata.sim_size[2]/2))
-    COLORMAPPER = cm.get_cmap('nipy_spectral',simdata.sim_size[0])
+    COLORMAPPER = plt.get_cmap('nipy_spectral',simdata.sim_size[0])
     colors = []
     CENTER = (simdata.sim_size[0]/2,simdata.sim_size[1]/2,simdata.sim_size[2]/2)
     print("Calculating color grid")
@@ -64,7 +64,7 @@ if simdata.sim_type == "3D":
     print("Color grid calculated")
     colors = np.array(colors)
 
-    ax = plt.gca(projection='3d')
+    ax = plt.figure().add_subplot(projection='3d')
     ax.figure.set_size_inches((12, 12))
     ax.set_title("Time:{}, Alive cells:{}".format(simdata.frames[0].time,simdata.frames[0].alive_cells), fontdict={'fontsize': 20})
     vox = ax.voxels(x,y,z,np.array(simdata.frames[0].mat),facecolors=colors,edgecolor="black")
@@ -110,12 +110,9 @@ else:
     minor_ticks_y = np.arange(0.5, simdata.sim_size[1] - 0.5, 1)
     ax.set_xticks(minor_ticks_x, minor=True)
     ax.set_yticks(minor_ticks_y, minor=True)
-    ax.grid(b=True, which='minor', color='gray', linestyle='-', linewidth=0.5)
+    ax.grid(True, which='minor', color='gray', linestyle='-', linewidth=0.5)
 
-    for tic in ax.xaxis.get_major_ticks():
-        tic.tick1On = tic.tick2On = False
-    for tic in ax.yaxis.get_major_ticks():
-        tic.tick1On = tic.tick2On = False
+    ax.tick_params(which='major', length=0)
     if save_video:
         if not os.path.exists(ANIMATIONS_PATH):
             os.makedirs(ANIMATIONS_PATH)
