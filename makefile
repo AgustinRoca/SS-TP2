@@ -1,7 +1,5 @@
 OUT_PATH = out
-JAVA_FILES=$(shell find src/ -name *.java)
-
-CLASS_FILES=$(shell find out/ -type f)
+JAVA_FILES=$(shell find src/ -name '*.java')
 
 compile:
 	mkdir -p $(OUT_PATH)
@@ -12,6 +10,9 @@ GenerateInitialFile: compile
 
 SimulationApp: compile
 	java -cp out $(inputFilename) $(rows) $(columns) $(depths) $(initialRows) $(initialColumns) $(initialDepths) $(percentageAlive) $(dimension) $(outputFilename) $(maxIterations) $(endOnTouchBorder) $(aroundAlive) $(aroundDead) simulation.SimulationApp
+
+ExperimentGenerator: compile
+	java -cp out $(outputFilename) $(rows) $(columns) $(depths) $(initialRows) $(initialColumns) $(initialDepths) $(minPercentageAlive) $(maxPercentageAlive) $(percentageQty) $(dimension) $(maxIterations) $(endOnTouchBorder) $(numberOfRuns) $(aroundAlive) $(aroundDead) simulation.experiment.ExperimentGenerator
 
 visualizer:
 	@bash -c "cd visualization;source .env/bin/activate;python visualizer.py"
@@ -57,4 +58,16 @@ override aroundAlive := -DaroundAlive=$(aroundAlive)
 endif
 ifneq ($(aroundDead),)
 override aroundDead := -DaroundDead=$(aroundDead)
+endif
+ifneq ($(minPercentageAlive),)
+override minPercentageAlive := -DminPercentageAlive=$(minPercentageAlive)
+endif
+ifneq ($(maxPercentageAlive),)
+override maxPercentageAlive := -DmaxPercentageAlive=$(maxPercentageAlive)
+endif
+ifneq ($(percentageQty),)
+override percentageQty := -DpercentageQty=$(percentageQty)
+endif
+ifneq ($(numberOfRuns),)
+override numberOfRuns := -DnumberOfRuns=$(numberOfRuns)
 endif
