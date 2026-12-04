@@ -58,8 +58,8 @@ public class SimulationApp {
             }
         }
 
-        // check input file
-        File outputFile = new File(Paths.get(inputFilename).toAbsolutePath().toString());
+        // check output file
+        File outputFile = new File(Paths.get(outputFilename).toAbsolutePath().toString());
         if(!outputFile.getParentFile().exists()){
             if(!outputFile.getParentFile().mkdirs()){
                 System.err.println("Output's folder does not exist and could not be created");
