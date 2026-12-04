@@ -82,7 +82,7 @@ public class ExperimentGenerator {
 
         int maxIterations = DEFAULT_ITERATIONS;
         if( properties.getProperty("maxIterations")!= null ){
-            outputFilename = properties.getProperty("maxIterations");
+            maxIterations = Integer.parseInt(properties.getProperty("maxIterations"));
         }
 
         boolean endOnTouchBorder = END_ON_TOUCH_BORDER;
