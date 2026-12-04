@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Check Python scripts compile
+        run: python -m compileall -q visualization graph
+      - name: Compile
+        run: make compile
+      - name: Run a 2D simulation
+        run: |
+          make GenerateInitialFile dimension=2D rows=30 columns=30 initialRows=10 initialColumns=10
+          make SimulationApp maxIterations=20
+      - name: Visualize 2D result (headless)
+        env:
+          MPLBACKEND: Agg
+        working-directory: visualization
+        run: python visualizer.py --save-video false
+      - name: Run a 3D simulation
+        run: |
+          make GenerateInitialFile dimension=3D rows=10 columns=10 depths=10 initialRows=4 initialColumns=4 initialDepths=4
+          make SimulationApp maxIterations=10 aroundAlive=5,6,7 aroundDead=6
+      - name: Visualize 3D result (headless)
+        env:
+          MPLBACKEND: Agg
+        working-directory: visualization
+        run: python visualizer.py --save-video false
+      - name: Run a small experiment and plot it (headless)
+        env:
+          MPLBACKEND: Agg
+        run: |
+          make ExperimentGenerator dimension=2D rows=20 columns=20 initialRows=6 initialColumns=6 numberOfRuns=2 percentageQty=2 maxIterations=10 aroundAlive=2,3 aroundDead=3
+          cd graph && python graph.py
