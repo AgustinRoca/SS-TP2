@@ -128,10 +128,11 @@ public class ExperimentGenerator {
 
         Map<Double, Map<Integer, List<ExperimentResult>>> results = new HashMap<>();
         Map<Double, Map<Integer, ExperimentResult>> percentageToAverageResults = new HashMap<>();
+        // percentageQty percentages from minPercentageAlive + step up to maxPercentageAlive
         double percentageStep = (maxPercentageAlive - minPercentageAlive)/percentageQty;
-        double percentageAlive = percentageStep;
         if (dimension == Dimension.TWO_D) {
-            for (int percentageIteration = 0; percentageIteration <= percentageQty; percentageAlive = Math.min(1, percentageAlive + percentageStep), percentageIteration++) {
+            for (int percentageIteration = 1; percentageIteration <= percentageQty; percentageIteration++) {
+                double percentageAlive = Math.min(1, minPercentageAlive + percentageIteration * percentageStep);
                 for (int run = 0; run < numberOfRuns; run++) {
                     boolean touchBorder = false;
                     List<List<Cell>> cells = MatrixGenerator2D.generate(rows, columns, initialRows, initialColumns, percentageAlive);
@@ -152,7 +153,8 @@ public class ExperimentGenerator {
                 }
             }
         } else {
-            for (int percentageIteration = 0; percentageIteration < percentageQty; percentageAlive = Math.min(1, percentageAlive + percentageStep), percentageIteration++) {
+            for (int percentageIteration = 1; percentageIteration <= percentageQty; percentageIteration++) {
+                double percentageAlive = Math.min(1, minPercentageAlive + percentageIteration * percentageStep);
                 for (int run = 0; run < numberOfRuns; run++) {
                     boolean touchBorder = false;
                     List<List<List<Cell>>> cells = MatrixGenerator3D.generate(rows, columns, depths, initialRows, initialColumns, initialDepths, percentageAlive);

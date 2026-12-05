@@ -11,7 +11,9 @@ Autores (según el historial de git): Agustín Roca ([@AgustinRoca](https://gith
 [@gbarbieripederiva](https://github.com/gbarbieripederiva). El repositorio original es
 [JulianNeuss/2021-SDS-TP2](https://github.com/JulianNeuss/2021-SDS-TP2).
 
-**Estado:** trabajo práctico terminado, no se mantiene.
+**Estado:** trabajo práctico terminado, no se mantiene. En 2026 se corrigieron los porcentajes iniciales de
+`ExperimentGenerator` (en 2D se repetía el 100% y se ignoraba `minPercentageAlive`), así que los resultados no
+coinciden exactamente con los entregados en 2021.
 
 ## Requisitos
 
@@ -41,7 +43,8 @@ make ExperimentGenerator dimension=2D numberOfRuns=100 percentageQty=8 aroundAli
 ```
 
 Escribe `data/test.txt` con el promedio y el desvío de celdas vivas y distancia máxima por paso, para cada porcentaje
-inicial.
+inicial: `percentageQty` valores equiespaciados después de `minPercentageAlive` (por defecto 0), hasta
+`maxPercentageAlive` (por defecto 1).
 
 ## Visualización
 

@@ -45,7 +45,8 @@ def parse2d(f,simdata):
 
 
 def parse3d(f, simdata):
-    mat = [[[0 for x in range(simdata.sim_size[0])] for y in range(simdata.sim_size[1])] for z in range(simdata.sim_size[2])]
+    # mat[row][column][depth], the order the file is written in and visualizer.py reads
+    mat = [[[0 for z in range(simdata.sim_size[2])] for y in range(simdata.sim_size[1])] for x in range(simdata.sim_size[0])]
     for i in range(simdata.sim_size[0]):
         for j in range(simdata.sim_size[1]):
             line = f.readline().strip().split(" ")
